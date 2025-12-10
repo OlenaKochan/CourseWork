@@ -1,0 +1,940 @@
+/* Загальні стилі сайту */
+body {
+    font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    margin: 0;
+    background-color: #f4f7f6;
+    color: #333;
+}
+main {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+a {
+    color: #007bff;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+a:hover {
+    color: #0056b3;
+}
+
+/*  Уніфіковані стилі для кнопок  */
+.btn-base,
+.btn-primary {
+    background-color: #007bff;
+    color: white;
+    border-radius: 5px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    transition: background-color 0.2s;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+}
+.btn-base:hover,
+.btn-primary:hover {
+    background-color: #0056b3;
+}
+.btn-primary {
+    padding: 12px 24px;
+    font-size: 16px;
+}
+
+
+/* Заголовок/Навігація (для сторінок index.html, login.html) */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background-color: #fff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    border-radius: 8px;
+    margin-bottom: 40px;
+}
+.navbar .logo {
+    font-weight: 700;
+    font-size: 24px;
+    color: #333;
+}
+.navbar .nav-links a {
+    margin-left: 20px;
+    font-weight: 500;
+    color: #555;
+}
+.navbar .nav-links .btn {
+    padding: 10px 20px;
+    background-color: #007bff;
+    color: white;
+    border-radius: 5px;
+}
+.navbar .nav-links .btn:hover {
+    background-color: #0056b3;
+}
+
+/* Головна навігація (для залогінених користувачів) */
+.main-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background-color: #ffffff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    border-radius: 8px;
+    margin-bottom: 30px;
+}
+.main-nav .logo {
+    font-weight: 700;
+    font-size: 22px;
+    color: #333;
+}
+.main-nav .nav-links {
+    display: flex;
+    gap: 25px;
+}
+.main-nav .nav-links a {
+    font-weight: 500;
+    color: #555;
+    padding: 8px 0;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.2s, color 0.2s;
+}
+.main-nav .nav-links a:hover {
+    color: #007bff;
+}
+.main-nav .nav-links a.active {
+    color: #007bff;
+    border-bottom-color: #007bff;
+}
+.main-nav .logout-link {
+    font-size: 14px;
+    color: #007bff;
+    font-weight: 500;
+    cursor: pointer;
+    background-color: #f0f7ff;
+    padding: 8px 16px;
+    border-radius: 20px;
+    transition: background-color 0.2s;
+}
+.main-nav .logout-link:hover {
+    background-color: #ddeeff;
+}
+
+
+/* Для index.html */
+.hero {
+    text-align: center;
+    padding: 80px 20px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+.hero h1 { 
+    font-size: 48px; 
+    margin-bottom: 10px; 
+    font-weight: 700;
+    line-height: 1.2;
+}
+.hero p { 
+    font-size: 20px; 
+    color: #666; 
+    margin-bottom: 30px;
+}
+.hero .btn {
+    background-color: #007bff;
+    color: white;
+    padding: 15px 30px;
+    border-radius: 5px;
+    font-size: 18px;
+    font-weight: 500;
+    transition: background-color 0.2s;
+}
+.hero .btn:hover {
+    background-color: #0056b3;
+}
+
+
+/* Форми (для login.html, register.html) */
+body.form-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+.form-container {
+    max-width: 420px;
+    width: 100%;
+    margin: 40px auto;
+    padding: 40px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    text-align: center;
+}
+.form-container h2 { 
+    margin-top: 0; 
+    margin-bottom: 25px;
+    font-weight: 600;
+}
+.form-container .form-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+.form-container label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    font-size: 14px;
+}
+.form-container input[type="text"],
+.form-container input[type="email"],
+.form-container input[type="password"],
+.form-container input[type="date"],
+.form-container textarea {
+    width: 100%;
+    padding: 12px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+    box-sizing: border-box; 
+    font-family: 'Montserrat', sans-serif;
+    transition: border-color 0.2s;
+}
+.form-container input[type="text"]:focus,
+.form-container input[type="email"]:focus,
+.form-container input[type="password"]:focus,
+.form-container input[type="date"]:focus,
+.form-container textarea:focus {
+    border-color: #007bff;
+    outline: none;
+}
+.form-container .btn { 
+    width: 100%; 
+    font-size: 16px; 
+    padding: 12px;
+    border: none;
+    border-radius: 5px;
+    background-color: #007bff;
+    color: white;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background-color 0.2s;
+}
+.form-container .btn:hover {
+    background-color: #0056b3;
+}
+.form-container .msg { 
+    color: #dc3545;
+    margin-bottom: 15px; 
+    font-size: 14px;
+    display: block; 
+}
+.form-container .form-link {
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+/* Загальний контейнер (для кабінету, щоденника, цілей та чату) */
+.container {
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+.container h2 {
+    margin-top: 0;
+    font-weight: 600;
+    border-bottom: 2px solid #f0f0f0;
+    padding-bottom: 10px;
+    margin-bottom: 25px;
+}
+
+
+/* Стилі для кабінету (dashboard.html) */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+}
+.dashboard-main {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+.card {
+    background-color: #f9f9f9;
+    padding: 25px;
+    border-radius: 8px;
+    border: 1px solid #eee;
+}
+.card h3 {
+    margin-top: 0;
+    font-weight: 600;
+    color: #333;
+}
+.greeting {
+    font-size: 28px;
+    font-weight: 600;
+    margin-bottom: 20px; 
+    margin-left: 100px;
+}
+.quote-card {
+    background-color: #f0f7ff;
+    border-color: #cce4ff;
+}
+.quote-card p {
+    font-size: 16px;
+    font-style: italic;
+    color: #0056b3;
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+.quick-links {
+    text-align: center;
+    padding: 40px 25px;
+}
+.quick-links .btn-primary {
+    font-size: 18px;
+    padding: 15px 40px;
+}
+.activity-summary p {
+    font-size: 16px;
+    color: #555;
+}
+.activity-summary .highlight {
+    font-weight: 600;
+    color: #007bff;
+}
+
+/* Стилі для бічної панелі (Sidebar) Профілю */
+.profile-trigger-btn {
+    position: fixed;
+    left: 0;
+    top: 20%;
+    background-color: #007bff;
+    color: white;
+    padding: 15px 20px 15px 10px;
+    border: none;
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;
+    cursor: pointer;
+    z-index: 1000;
+    font-weight: 600;
+    box-shadow: 2px 2px 10px rgba(0,0,0,0.1);
+    transition: background-color 0.2s, transform 0.2s;
+}
+.profile-trigger-btn:hover {
+    background-color: #0056b3;
+    transform: translateX(3px);
+}
+
+.profile-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 2000;
+    display: none; 
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+.profile-overlay.active {
+    display: block;
+    opacity: 1;
+}
+
+.profile-sidebar {
+    position: fixed;
+    top: 0;
+    left: -400px; /* Сховано зліва */
+    width: 350px;
+    height: 100vh;
+    background: #fff;
+    z-index: 2001;
+    box-shadow: 2px 0 15px rgba(0,0,0,0.1);
+    transition: left 0.3s ease-in-out;
+    display: flex;
+    flex-direction: column;
+}
+.profile-sidebar.active {
+    left: 0;
+}
+
+.sidebar-header {
+    padding: 20px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #f8f9fa;
+}
+.sidebar-header h3 {
+    margin: 0;
+    color: #333;
+    font-weight: 600;
+}
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+    color: #888;
+}
+.close-btn:hover { color: #333; }
+
+.profile-content {
+    padding: 20px;
+    overflow-y: auto;
+    flex-grow: 1;
+}
+
+.profile-photo-section {
+    text-align: center;
+    margin-bottom: 25px;
+}
+.photo-preview {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background-color: #eee;
+    margin: 0 auto 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 40px;
+    overflow: hidden;
+    border: 3px solid #007bff;
+}
+.photo-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.upload-btn {
+    font-size: 14px;
+    color: #007bff;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+/* Стилі для полів вводу в бічній панелі  */
+.form-group-sidebar {
+    margin-bottom: 15px;
+}
+.form-group-sidebar label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+    font-size: 14px;
+    color: #555;
+}
+.form-group-sidebar input,
+.form-group-sidebar textarea {
+    width: 100%;
+    /* Унікальні перевизначення */
+    padding: 10px; 
+    border: 1px solid #ddd;
+    /* Базові стилі */
+    border-radius: 5px;
+    font-family: inherit;
+    box-sizing: border-box; 
+    transition: border-color 0.2s;
+}
+.form-group-sidebar input:focus,
+.form-group-sidebar textarea:focus {
+    border-color: #007bff;
+    outline: none;
+}
+
+
+/* Стилі для щоденника (diary.html) */
+.diary-layout {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 30px;
+}
+.diary-form .form-group label {
+    font-weight: 600;
+}
+.diary-form input[type="text"] {
+    width: 240px; 
+}
+.slider-group {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+.slider-group input[type="range"] {
+    flex-grow: 1;
+    cursor: pointer;
+}
+.slider-group output {
+    font-weight: 600;
+    color: #007bff;
+    font-size: 18px;
+    width: 30px;
+    text-align: center;
+}
+.diary-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+.diary-table th, .diary-table td {
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+.diary-table th {
+    background-color: #f8f8f8;
+    font-weight: 600;
+}
+.diary-table td {
+    vertical-align: top;
+}
+.diary-table .col-date { width: 15%; }
+.diary-table .col-emotion { width: 15%; }
+.diary-table .col-intensity { width: 10%; }
+.diary-table .col-situation { width: 30%; }
+.diary-table .col-conclusion { width: 30%; }
+
+
+/* Стилі для цілей (goals.html) */
+.goals-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 30px;
+}
+.goals-list li {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 18px;
+    padding: 15px;
+    background-color: #f9f9f9;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+.goals-list input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
+.goals-list label {
+    flex-grow: 1;
+    color: #333;
+    cursor: pointer;
+}
+.goals-list label.completed {
+    text-decoration: line-through;
+    color: #999;
+}
+.add-goal-form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.add-goal-form input[type="text"] {
+    flex-grow: 1;
+    padding: 12px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+    transition: border-color 0.2s;
+}
+.add-goal-form input[type="text"]:focus {
+    border-color: #007bff;
+    outline: none;
+}
+
+
+/* --- Чат (для chat.html) --- */
+.chat-layout {
+    display: grid;
+    grid-template-columns: 350px 1fr; 
+    gap: 30px;
+    align-items: start;
+    
+}
+
+/* Стилі для бічної панелі з інформацією про терапевта */
+.therapist-sidebar {
+    position: sticky;
+    top: 20px;
+}
+.therapist-card {
+    background-color: #fff;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    border-top: 4px solid #007bff;
+}
+.therapist-card h3 {
+    margin-top: 0;
+    color: #333;
+    font-size: 20px;
+}
+.therapist-info .subtitle {
+    font-weight: 600;
+    color: #555;
+    margin-bottom: 5px;
+}
+.contact-details {
+    background-color: #f9f9f9;
+    padding: 15px;
+    border-radius: 5px;
+    margin: 20px 0;
+    font-size: 15px;
+    line-height: 1.6;
+}
+.contact-details p { margin: 5px 0; }
+.btn-contact {
+    display: block;
+    width: 100%;
+    text-align: center;
+    background-color: #28a745;
+    color: white;
+    padding: 10px;
+    border-radius: 5px;
+    font-weight: 600;
+    transition: background-color 0.2s;
+}
+.btn-contact:hover {
+    background-color: #218838;
+}
+
+/* Контейнер чату для штучного інтелекту */
+.chat-container-wrapper {
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    height: 75vh;
+}
+.chat-container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    border-radius: 8px;
+}
+.chat-window {
+    flex-grow: 1;
+    padding: 20px;
+    overflow-y: auto;
+}
+.message {
+    margin-bottom: 15px;
+    display: flex;
+}
+.message p {
+    padding: 12px 18px;
+    border-radius: 18px;
+    margin: 0;
+    max-width: 80%;
+    line-height: 1.5;
+    word-wrap: break-word; 
+}
+.ai-message p {
+    background-color: #e9ecef;
+    color: #333;
+    border-bottom-left-radius: 5px;
+}
+.user-message {
+    justify-content: flex-end;
+}
+.user-message p {
+    background-color: #007bff;
+    color: white;
+    border-bottom-right-radius: 5px;
+}
+.error-message p { 
+    background-color: #ffc4c4; 
+    color: #870000; 
+    width: 100%;
+    text-align: center;
+}
+.thinking p { 
+    color: #888; 
+    font-style: italic; 
+    background-color: #e9ecef;
+    border-bottom-left-radius: 5px;
+}
+.chat-input-form {
+    display: flex;
+    padding: 15px;
+    border-top: 1px solid #eee;
+    align-items: center;
+}
+
+.chat-input-form input {
+    flex-grow: 1;
+    /* Базові стилі */
+    border: 1px solid #ccc;
+    padding: 12px 15px;
+    font-size: 16px;
+    /* Унікальні перевизначення */
+    border-radius: 20px;
+    margin-right: 10px;
+    transition: border-color 0.2s;
+}
+.chat-input-form input:focus {
+    border-color: #007bff;
+    outline: none;
+}
+.chat-input-form .btn { 
+    border-radius: 20px; 
+    padding: 10px 25px;
+    border: none;
+    background-color: #007bff;
+    color: white;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+/* Стиль для кнопки мікрофона (Speech-to-Text) */
+.mic-btn {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    margin-right: 10px;
+    padding: 5px 10px;
+    border-radius: 50%;
+    transition: all 0.2s;
+}
+.mic-btn:hover {
+    background-color: #f0f0f0;
+    transform: scale(1.1);
+}
+/* Анімація, коли йде запис */
+.mic-btn.recording {
+    color: red;
+    animation: pulse 1.5s infinite;
+    background-color: #ffe6e6;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(255, 0, 0, 0.4); }
+    70% { box-shadow: 0 0 0 10px rgba(255, 0, 0, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 0, 0, 0); }
+}
+
+/* Адаптивність для мобільних пристроїв */
+@media (max-width: 900px) {
+    .chat-layout {
+        grid-template-columns: 1fr;
+    }
+    .therapist-sidebar {
+        order: 2; 
+    }
+}
+
+/* Стилі для аватара психолога в сайдбарі */
+.therapist-avatar-large {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background-color: #eee;
+    margin: 0 auto 15px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 40px;
+    border: 3px solid #007bff;
+}
+.therapist-avatar-large img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Стиль для кнопки мікрофона (SVG) */
+.mic-btn svg {
+    fill: #555;
+    transition: fill 0.2s;
+}
+.mic-btn:hover svg {
+    fill: #007bff;
+}
+.mic-btn.recording svg {
+    fill: red;
+}
+
+
+/* Стилі повідомлень у приватному чаті  */
+.msg-patient { 
+    background: #f1f0f0; 
+    color: #333; 
+    padding: 10px 15px; 
+    border-radius: 15px; 
+    margin-bottom: 10px; 
+    max-width: 70%; 
+    display: block;
+    clear: both;
+    margin-right: auto; 
+}
+
+.msg-me { 
+    background: #007bff; 
+    color: #fff; 
+    padding: 10px 15px; 
+    border-radius: 15px; 
+    margin-bottom: 10px; 
+    max-width: 70%; 
+    display: block;
+    clear: both;
+    margin-left: auto; 
+}
+
+/* Очистка потоку для правильного відображення повідомлень у чаті */
+#t-chat-window::after, #private-chat-window::after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+/*Права виїжджаюча панель (Інфо про пацієнта) */
+.patient-info-sidebar {
+    position: fixed;
+    top: 0;
+    right: -400px; /* Сховано справа */
+    width: 350px;
+    height: 100vh;
+    background: #fff;
+    z-index: 2001;
+    box-shadow: -2px 0 15px rgba(0,0,0,0.1);
+    transition: right 0.3s ease-in-out;
+    display: flex;
+    flex-direction: column;
+}
+.patient-info-sidebar.active {
+    right: 0;
+}
+.patient-info-avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background-color: #eee;
+    margin: 0 auto 15px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 3px solid #007bff;
+}
+
+/* СТИЛІ ДЛЯ КАБІНЕТУ ПСИХОЛОГА (therapist_dashboard.html) */
+
+.therapist-layout {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 20px;
+    height: calc(100vh - 100px);
+}
+
+/* Ліва колонка (Список пацієнтів) */
+.patient-list-card {
+    background: #fff;
+    border-right: 1px solid #eee;
+    overflow-y: auto;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.patient-item {
+    padding: 15px;
+    border-bottom: 1px solid #f0f0f0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    transition: background 0.2s;
+}
+
+.patient-item:hover { 
+    background-color: #f9f9f9; 
+}
+
+.patient-item.active { 
+    background-color: #e3f2fd; 
+    border-left: 4px solid #007bff; 
+}
+
+.patient-avatar {
+    width: 40px; 
+    height: 40px; 
+    border-radius: 50%;
+    background: #ddd; 
+    margin-right: 10px; 
+    object-fit: cover;
+    display: flex; 
+    justify-content: center; 
+    align-items: center;
+    font-size: 20px;
+}
+
+/* Права колонка (Чат з пацієнтом) */
+.chat-area-card {
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    overflow: hidden;
+    position: relative;
+}
+
+.chat-header-simple {
+    padding: 15px; 
+    border-bottom: 1px solid #eee; 
+    background: #f8f9fa; 
+    font-weight: bold;
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center;
+}
+
+#t-chat-window { 
+    flex-grow: 1; 
+    padding: 20px; 
+    overflow-y: auto; 
+    background: #fff; 
+    display: flex;
+    flex-direction: column;
+}
+
+.msg-patient { 
+    margin-right: auto; 
+}
+
+.msg-me { 
+    margin-left: auto; 
+}
+
+/* Очистка потоку (щоб чат скролився правильно) */
+#t-chat-window::after { 
+    content: ""; 
+    display: table; 
+    clear: both; 
+}
+
+/* Кнопка "Інфо" в шапці чату */
+.info-btn {
+    background: none; 
+    border: 1px solid #ccc; 
+    padding: 5px 10px; 
+    border-radius: 5px; 
+    cursor: pointer; 
+    font-size: 14px;
+}
+
+.info-btn:hover { 
+    background: #e2e6ea; 
+}

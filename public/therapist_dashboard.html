@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кабінет Психолога - Є Психолог</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    
+    <button id="profile-trigger" class="profile-trigger-btn" title="Мій Профіль">👤 Мій Профіль</button>
+    <div id="profile-overlay" class="profile-overlay"></div>
+    
+    <div id="profile-sidebar" class="profile-sidebar">
+        <div class="sidebar-header">
+            <h3>Мій Профіль (Лікар)</h3>
+            <button id="close-profile" class="close-btn">&times;</button>
+        </div>
+        <div class="profile-content">
+            <div class="profile-photo-section">
+                <div class="photo-preview" id="photo-preview"><span>📷</span></div>
+                <label for="photo-upload" class="upload-btn">Змінити фото</label>
+                <input type="file" id="photo-upload" accept="image/*" hidden>
+            </div>
+            <form id="profile-form">
+                <div class="form-group-sidebar">
+                    <label>Email адреса</label>
+                    <input type="email" id="profile-email" required>
+                </div>
+                <div class="form-group-sidebar">
+                    <label>Номер телефону</label>
+                    <input type="tel" id="profile-phone" placeholder="+380...">
+                </div>
+                <div class="form-group-sidebar">
+                    <label>Про мене (Спеціалізація)</label>
+                    <textarea id="profile-about" rows="4" placeholder="Ваш досвід, методики..."></textarea>
+                </div>
+                <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
+                <div class="form-group-sidebar">
+                    <label>Новий пароль</label>
+                    <input type="password" id="profile-password" placeholder="Залиште пустим, якщо не міняєте">
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%;">Зберегти зміни</button>
+            </form>
+            <p id="profile-msg" class="msg" style="text-align: center; margin-top: 10px;"></p>
+        </div>
+    </div>
+
+    <div id="patient-info-sidebar" class="patient-info-sidebar">
+        <div class="sidebar-header">
+            <h3>Профіль Пацієнта</h3>
+            <button id="close-patient-info" class="close-btn">&times;</button>
+        </div>
+        <div class="profile-content" id="patient-info-content" style="text-align: center;">
+            <div class="patient-info-avatar" id="p-info-avatar-container">
+                <span id="p-info-placeholder" style="font-size: 40px;">👤</span>
+                <img id="p-info-img" src="" style="display: none; width: 100%; height: 100%; object-fit: cover;">
+            </div>
+            <h3 id="p-info-name" style="margin: 10px 0;">Ім'я</h3>
+            <p id="p-info-email" style="color: #666; font-size: 14px;">email@example.com</p>
+            
+            <div style="text-align: left; margin-top: 20px; background: #f9f9f9; padding: 15px; border-radius: 8px;">
+                <p><strong>📞 Телефон:</strong> <span id="p-info-phone">-</span></p>
+                <p><strong>📝 Про себе:</strong></p>
+                <p id="p-info-about" style="font-style: italic; color: #555;">...</p>
+            </div>
+        </div>
+    </div>
+
+    <nav class="main-nav">
+        <a href="#" class="logo">Є Психолог</a>
+        <div class="nav-links">
+            <span style="color: #555; font-weight: bold;">Робочий простір</span>
+        </div>
+        <a id="logout-button" class="logout-link">Вийти</a>
+    </nav>
+
+    <main class="therapist-layout">
+        <div class="patient-list-card">
+            <h3 style="padding: 15px; margin: 0; border-bottom: 1px solid #eee;">Мої Пацієнти</h3>
+            <div id="patients-container">
+                <p style="padding: 15px; color: #777;">Завантаження списку...</p>
+            </div>
+        </div>
+
+        <div class="chat-area-card">
+            <div class="chat-header-simple" id="chat-header-bar">
+                <span id="chat-header-title">Оберіть пацієнта</span>
+                <button id="patient-info-btn" class="info-btn" style="display: none;">Профіль пацієнта</button>
+            </div>
+            
+            <div id="t-chat-window"></div>
+            
+            <form id="t-chat-form" class="chat-input-form" style="display: none;">
+                <input type="text" id="t-message-input" placeholder="Відповісти пацієнту..." autocomplete="off">
+                <button type="submit" class="btn">Надіслати</button>
+            </form>
+        </div>
+    </main>
+
+    <script src="/js/therapist.js"></script>
+</body>
+</html>

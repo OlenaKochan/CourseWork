@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Щоденник Емоцій - Є Психолог</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <main>
+        <!-- Головна навігація -->
+        <nav class="main-nav">
+            <a href="/dashboard.html" class="logo">Є Психолог</a>
+            <div class="nav-links">
+                <a href="/dashboard.html">Кабінет</a>
+                <a href="/diary.html" class="active">Щоденник</a>
+                <a href="/goals.html">Мої Цілі</a>
+                <a href="/chat.html">AI-Чат</a>
+            </div>
+            <a id="logout-button" class="logout-link">Вийти</a>
+        </nav>
+
+        <div class="diary-layout">
+            <!-- Блак 1: Форма для нового запису -->
+            <div class="container diary-form">
+                <h2>Новий запис у щоденнику</h2>
+                <p style="font-size: 14px; color: #555; margin-top: -15px; margin-bottom: 20px;">Записи автоматично зберігаються з поточною датою.</p>
+                
+                <form id="diary-entry-form">
+                    <div class="form-group">
+                        <label for="emotion">Яку емоцію ви відчуваєте?</label>
+                        <input type="text" id="emotion" name="emotion" placeholder="Тривога, радість, втома..." required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="intensity">Наскільки вона сильна? (1-10)</label>
+                        <div class="slider-group">
+                            <input type="range" id="intensity" name="intensity" min="1" max="10" value="5" oninput="this.nextElementSibling.value = this.value">
+                            <output>5</output>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="situation">Опишіть ситуацію (необов'язково)</label>
+                        <textarea id="situation" name="situation" rows="4" cols="30" placeholder="Що сталося?"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="conclusion">Ваші висновки (необов'язково)</label>
+                        <textarea id="conclusion" name="conclusion" rows="4" cols="30" placeholder="Що ви зрозуміли?"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary">Зберегти запис</button>
+                    <p class="msg" id="form-message" style="display: none;"></p>
+                </form>
+            </div>
+
+            <!-- Блок 2: Таблиця записів за тиждень -->
+            <div class="container diary-table-container">
+                <h2>Ваші записи за останній тиждень</h2>
+                <div style="overflow-x: auto;">
+                    <table class="diary-table">
+                        <thead>
+                            <tr>
+                                <th class="col-date">Дата</th>
+                                <th class="col-emotion">Емоція</th>
+                                <th class="col-intensity">Сила</th>
+                                <th class="col-situation">Ситуація</th>
+                                <th class="col-conclusion">Висновки</th>
+                            </tr>
+                        </thead>
+                        <tbody id="diary-table-body">
+                            <!-- Записи будуть завантажені сюди -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="/js/diary.js"></script>
+</body>
+</html>

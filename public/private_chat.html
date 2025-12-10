@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Приватний чат з психологом</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <main>
+        <nav class="main-nav">
+            <a href="/dashboard.html" class="logo">Є Психолог</a>
+            <a href="/chat.html" class="logout-link">← Повернутись назад</a>
+        </nav>
+
+        <div class="chat-layout">
+            
+            <aside class="therapist-sidebar">
+                <div class="therapist-card">
+                    <h3>Ваш співрозмовник</h3>
+                    
+                    <div id="therapist-profile-container" class="therapist-info" style="text-align: center;">
+                        <div class="therapist-avatar-large">
+                            <img id="therapist-avatar" src="" alt="Фото психолога" style="display: none;">
+                            <span id="therapist-placeholder">👨‍⚕️</span>
+                        </div>
+                        
+                        <h4 id="therapist-name" style="margin: 10px 0; font-size: 18px;">Завантаження...</h4>
+                        <p id="therapist-desc" style="font-size: 14px; color: #666; font-style: italic;">...</p>
+                        
+                        <div class="contact-details" style="text-align: left; margin-top: 15px;">
+                            <p>📞 <span id="therapist-phone">...</span></p>
+                            <p>📧 <span id="therapist-email">...</span></p>
+                        </div>
+                        
+                        <div style="margin-top: 15px; padding: 10px; background: #e8f5e9; color: #2e7d32; border-radius: 5px; font-size: 14px;">
+                            ✅ Ви зараз у приватному чаті
+                        </div>
+                    </div>
+
+                    <div id="no-therapist-msg" style="display: none; padding: 20px;">
+                        Інформація про співрозмовника недоступна.
+                    </div>
+                </div>
+            </aside>
+
+            <div class="chat-container-wrapper">
+                <div class="chat-container">
+                    <div class="chat-window" id="chat-window"></div>
+                    
+                    <form class="chat-input-form" id="chat-form">
+                        <input type="text" id="message-input" placeholder="Напишіть повідомлення..." autocomplete="off" required>
+                        
+                        <button type="button" id="mic-btn" class="mic-btn" title="Голосовий ввід">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                                <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/>
+                                <path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/>
+                            </svg>
+                        </button>
+                        
+                        <button type="submit" class="btn">Надіслати</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="/js/private_chat.js"></script>
+</body>
+</html>

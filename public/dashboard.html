@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ваш кабінет - Є Психолог</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ваш кабінет - Є Психолог</title>
+    <link rel="stylesheet" href="/css/style.css">
+    </head>
+<body>
+    
+    <button id="profile-trigger" class="profile-trigger-btn" title="Мій Профіль">
+        👤 Профіль
+    </button>
+
+    <div id="profile-overlay" class="profile-overlay"></div>
+
+    <div id="profile-sidebar" class="profile-sidebar">
+        <div class="sidebar-header">
+            <h3>Мій Профіль</h3>
+            <button id="close-profile" class="close-btn">&times;</button>
+        </div>
+        
+        <div class="profile-content">
+            <div class="profile-photo-section">
+                <div class="photo-preview" id="photo-preview">
+                    <span>📷</span>
+                </div>
+                <label for="photo-upload" class="upload-btn">Змінити фото</label>
+                <input type="file" id="photo-upload" accept="image/*" hidden>
+            </div>
+
+            <form id="profile-form">
+                <div class="form-group-sidebar">
+                    <label>Email адреса</label>
+                    <input type="email" id="profile-email" required>
+                </div>
+
+                <div class="form-group-sidebar">
+                    <label>Номер телефону</label>
+                    <input type="tel" id="profile-phone" placeholder="+380...">
+                </div>
+
+                <div class="form-group-sidebar">
+                    <label>Про мене</label>
+                    <textarea id="profile-about" rows="3" placeholder="Розкажіть трохи про себе..."></textarea>
+                </div>
+
+                <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
+                
+                <div class="form-group-sidebar">
+                    <label>Новий пароль</label>
+                    <input type="password" id="profile-password" placeholder="Залиште пустим, якщо не міняєте">
+                </div>
+
+                <button type="submit" class="btn-primary" style="width: 100%;">Зберегти зміни</button>
+            </form>
+            <p id="profile-msg" class="msg" style="text-align: center; margin-top: 10px;"></p>
+        </div>
+    </div>
+
+    <main>
+        <nav class="main-nav">
+            <a href="/dashboard.html" class="logo">Є Психолог</a>
+            <div class="nav-links">
+                <a href="/dashboard.html" class="active">Кабінет</a>
+                <a href="/diary.html">Щоденник</a>
+                <a href="/goals.html">Мої Цілі</a>
+                <a href="/chat.html">AI-Чат</a>
+            </div>
+            <a id="logout-button" class="logout-link">Вийти</a>
+        </nav>
+
+        <h2 class="greeting">Доброго дня, <span id="username-display">...</span>!</h2>
+
+        <div class="dashboard-grid">
+            <div class="dashboard-main">
+                <div class="card quick-links">
+                    <h3>Готові почати розмову?</h3>
+                    <p style="margin-bottom: 25px; color: #555;">Наш AI-асистент доступний 24/7, щоб вислухати вас.</p>
+                    <a href="/chat.html" class="btn-primary">Перейти до AI-Чату</a>
+                </div>
+
+                <div class="card activity-summary">
+                    <h3>Ваша активність</h3>
+                    <p id="diary-summary">Завантаження даних про щоденник...</p>
+                </div>
+            </div>
+
+            <aside class="dashboard-sidebar">
+                <div class="card quote-card">
+                    <h3>Цитата дня</h3>
+                    <p id="quote-display">Завантаження цитати...</p>
+                </div>
+            </aside>
+        </div>
+    </main>
+    <script src="/js/dashboard.js"></script>
+</body>
+</html>

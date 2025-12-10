@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мої Цілі - Є Психолог</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <main>
+        <!-- Головна навігація -->
+        <nav class="main-nav">
+            <a href="/dashboard.html" class="logo">Є Психолог</a>
+            <div class="nav-links">
+                <a href="/dashboard.html">Кабінет</a>
+                <a href="/diary.html">Щоденник</a>
+                <a href="/goals.html" class="active">Мої Цілі</a>
+                <a href="/chat.html">AI-Чат</a>
+            </div>
+            <a id="logout-button" class="logout-link">Вийти</a>
+        </nav>
+
+        <div class="container">
+            <h2>Трекер цілей та звичок</h2>
+            
+            <!-- Форма додавання нової цілі -->
+            <form id="add-goal-form" class="add-goal-form">
+                <input type="text" id="new-goal-text" placeholder="Наприклад: Медитувати 5 хвилин..." required>
+                <button type="submit" class="btn-primary">Додати ціль</button>
+            </form>
+            <p class="msg" id="goal-form-message" style="display: none;"></p>
+
+            <!-- Список цілей -->
+            <ul id="goals-list" class="goals-list">
+                <!-- Цілі будуть завантажені сюди -->
+            </ul>
+        </div>
+    </main>
+    <script src="/js/goals.js"></script>
+</body>
+</html>
